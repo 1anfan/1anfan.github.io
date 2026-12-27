@@ -1,86 +1,113 @@
-/* 滚动淡入 */
-const noAnim = new URLSearchParams(location.search).has('noanim');
-if (noAnim) document.documentElement.classList.add('shot');
-const io = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (e.isIntersecting) {
-      e.target.classList.add('is-in');
-      io.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.12 });
-
-if (noAnim) {
-  document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
-  document.querySelectorAll('.stat__num').forEach((el) => { el.textContent = el.dataset.count; });
-} else {
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+'use strict';
+document.documentElement.classList.add('js');
+const menuButton = document.querySelector('.menu-btn');
+const menu = document.querySelector('#menu');
+function setMenu(open) {
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? '收起导航' : '展开导航');
 }
-
-/* 数字滚动 */
-function countUp(el) {
-  const target = parseInt(el.dataset.count, 10);
-  if (noAnim) { el.textContent = target; return; }
-  const dur = 900;
-  const t0 = performance.now();
-  function tick(t) {
-    const p = Math.min((t - t0) / dur, 1);
-    const eased = 1 - Math.pow(1 - p, 3);
-    el.textContent = Math.round(target * eased);
-    if (p < 1) requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-}
-
-const statIO = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (e.isIntersecting) {
-      countUp(e.target);
-      statIO.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.6 });
-
-document.querySelectorAll('.stat__num').forEach((el) => statIO.observe(el));
-
-
-/* 液态玻璃卡：高光跟随鼠标（--mx / --my 控制卡片上的光源位置） */
-document.querySelectorAll('.pcard, .dcard').forEach((card) => {
-  card.addEventListener('pointermove', (e) => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', ((e.clientX - r.left) / r.width) * 100 + '%');
-    card.style.setProperty('--my', ((e.clientY - r.top) / r.height) * 100 + '%');
-  });
-  card.addEventListener('pointerleave', () => {
-    card.style.setProperty('--mx', '50%');
-    card.style.setProperty('--my', '0%');
-  });
+menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', event => {
+  if (!menuButton.contains(event.target)) setMenu(false);
 });
-
-
-/* ============================================================
-   作品卡层级：鼠标停在哪张，那张最大最前，
-   向左/向右按「离它第几层」依次退后（位置不动，只改层级/大小/明暗）
-   ============================================================ */
-(function () {
-  var deck = document.querySelector('.deck');
-  if (!deck) return;
-  var cards = [].slice.call(deck.querySelectorAll('.dcard'));
-  if (!cards.length) return;
-
-  function activate(idx) {
-    cards.forEach(function (c, j) {
-      c.style.setProperty('--rank', Math.abs(j - idx));
-    });
-    deck.classList.add('is-layering');
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menuButton.focus();
   }
-
-  cards.forEach(function (card, i) {
-    card.addEventListener('mouseenter', function () { activate(i); });
-    card.addEventListener('pointerenter', function () { activate(i); });
+});
+const chapterButton = document.querySelector('.toc button');
+const chapters = document.querySelector('#chapters');
+const compact = matchMedia('(max-width:900px)');
+function syncChapters(){
+  if (!chapterButton) return;
+  chapterButton.disabled = !compact.matches;
+  chapterButton.setAttribute('aria-expanded', String(!compact.matches));
+}
+syncChapters();
+compact.addEventListener('change', syncChapters);
+chapterButton?.addEventListener('click', () => {
+  chapterButton.setAttribute('aria-expanded', String(chapterButton.getAttribute('aria-expanded') !== 'true'));
+});
+chapters?.addEventListener('click', e => {
+  if (compact.matches && e.target.closest('a')) chapterButton.setAttribute('aria-expanded', 'false');
+});
+const home = document.body.classList.contains('home');
+const mainLinks = [...menu.querySelectorAll('[data-nav]')];
+if (!home) mainLinks.find(a => document.body.classList.contains(a.dataset.nav))?.setAttribute('aria-current','page');
+const tracked = chapters ? [...chapters.querySelectorAll('a')] : home ? mainLinks : [];
+const headings = tracked.map(link => document.getElementById(link.hash.slice(1)));
+const header = document.querySelector('.mast');
+const progress = document.createElement('div');
+progress.className = 'progress';
+if(chapters) header.append(progress);
+let last = -1;
+function track(){
+  const cutoff = header.offsetHeight + 100;
+  let i = headings.length - 1;
+  while (i >= 0 && headings[i].getBoundingClientRect().top > cutoff) i--;
+  if (i !== last) {
+    tracked[last]?.removeAttribute('aria-current');
+    tracked[i]?.setAttribute('aria-current','location');
+    last = i;
+  }
+  if (chapters) {
+    const height = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = 'scaleX(' + Math.min(1, Math.max(0,scrollY / Math.max(height,1))) + ')';
+  }
+}
+if(tracked.length) {
+  addEventListener('scroll',track,{passive:true});
+  addEventListener('resize',track);
+  addEventListener('load',track);
+  track();
+}
+const copy = document.querySelector('[data-copy]');
+copy?.addEventListener('click', async () => {
+  const status = document.querySelector('.copy-status');
+  try {
+    await navigator.clipboard.writeText(copy.dataset.copy);
+    status.textContent = '邮箱已复制';
+  } catch {
+    status.textContent = '请选中邮箱地址，手动复制。';
+  }
+  setTimeout(() => {status.textContent = '';},3000);
+});
+const photos = [...document.querySelectorAll('.shot a, .gallery__item, .proto-item')].filter(a=>a.href && a.querySelector('img'));
+if (photos.length && typeof HTMLDialogElement !== 'undefined') {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'viewer';
+  dialog.setAttribute('aria-label','查看项目图片');
+  dialog.innerHTML = '<button class="close" aria-label="关闭图片">×</button><div class="zoom"><img alt=""></div><div><button class="prev" aria-label="上一张">‹</button><span aria-live="polite"></span><a target="_blank" rel="noopener">原图 ↗</a><button class="next" aria-label="下一张">›</button></div>';
+  document.body.append(dialog);
+  const box = dialog.querySelector('.zoom');
+  const art = box.querySelector('img');
+  let current = 0;
+  function show(n) {
+    current = (n + photos.length) % photos.length;
+    const a = photos[current];
+    box.classList.remove('large');
+    art.alt = a.querySelector('img').alt;
+    art.src = a.href;
+    dialog.querySelector('a').href = a.href;
+    dialog.querySelector('span').textContent = `${current+1} / ${photos.length}　${art.alt}`;
+  }
+  photos.forEach((a,i) => a.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    show(i);
+    dialog.showModal();
+  }));
+  dialog.querySelector('.close').onclick = () => dialog.close();
+  dialog.querySelector('.prev').onclick = () => show(current-1);
+  dialog.querySelector('.next').onclick = () => show(current+1);
+  if (photos.length===1) dialog.querySelectorAll('.prev,.next').forEach(btn=>btn.hidden=true);
+  dialog.addEventListener('click', e => {
+    if (e.target === dialog || e.target === box) dialog.close();
+    if (e.target === art) box.classList.toggle('large');
   });
-
-  deck.addEventListener('mouseleave', function () {
-    deck.classList.remove('is-layering');
+  dialog.addEventListener('keydown', e => {
+    if(e.key === 'ArrowLeft') show(current-1);
+    if(e.key === 'ArrowRight') show(current+1);
   });
-})();
+}

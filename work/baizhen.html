@@ -1,101 +1,78 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f6f0">
 <title>摆阵修仙 — 曾一凡</title>
-<link rel="stylesheet" href="../css/style.css">
-<style>
-.bz-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,3vw,32px);max-width:610px;margin:24px auto}
-.bz-pair .shot{margin:0}
-.bz-pair img{height:auto}
-.bz-pair figcaption{color:#b7b2c5}
-.bz-play{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:24px 0 36px}
-.bz-play small{color:#b7b2c5;font-size:13px}
-</style>
+<meta name="description" content="战斗自动进行。每波结束，留哪件法宝由你决定。">
+<link rel="icon" href="../assets/folio/mark.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="../css/style.css?v=ink1">
+<script defer src="../js/main.js?v=ink1"></script>
 </head>
-<body>
+<body id="top" class="inside work case">
+<a class="skip" href="#main">跳至正文</a>
+<header class="mast">
+ <div class="wrap line">
+  <a class="brand" href="../index.html#top" aria-label="曾一凡 · 首页"><img src="../assets/folio/mark.svg" width="34" height="34" alt="">Yifan Zeng</a>
+  <nav id="menu" aria-label="主导航"><a href="../index.html#work" data-nav="work">游戏作品</a><a href="../index.html#research" data-nav="research">游戏拆解</a><a href="../index.html#product" data-nav="product">产品设计</a><a href="../index.html#writing" data-nav="writing">文字创作</a><a href="../index.html#about" data-nav="about">关于我</a></nav>
+  <a href="../index.html#contact" class="reach">联系我 <span aria-hidden="true">↗</span></a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="展开导航"><i></i><i></i></button>
+ </div>
+</header><main id="main" class="detail wrap"><div class="topline"><a class="detail__back" href="../index.html#work">← 返回精选项目</a></div><div class="casehead"><div><p class="detail__tag">独立开发 · 挂机修仙 · 竖屏手游</p><h1 class="detail__title">摆阵修仙</h1><p class="detail__line">战斗自动进行。每波结束，留哪件法宝由你决定。</p><div class="bz-play">
+<a class="btn btn--light" href="../baizhen/" rel="noopener" target="_blank">在线试玩《摆阵修仙》 →</a>
+<small>手机竖屏或电脑浏览器 · 点击开始后播放音乐</small>
+</div></div><img alt="《摆阵修仙》项目插画" src="../assets/folio/jade.webp" width="1774" height="887"></div><article>
 
-<header class="nav">
-  <a class="nav__logo" href="../index.html">
-    <i class="status-dot" aria-hidden="true"></i>
-    <span class="nav__logo-name">曾一凡</span>
-  </a>
-  <nav class="nav__links">
-    <a href="../index.html#about"><i>01</i>关于我</a>
-    <a href="../index.html#paths"><i>02</i>求职方向</a>
-    <a href="../index.html#work"><i>03</i>作品</a>
-    <a href="../index.html#product"><i>04</i>产品项目</a>
-  </nav>
-  <div class="nav__right"><span class="nav__status"><i class="status-dot"></i>求职中</span>
-  <a class="nav__cta" href="../index.html#contact">联系我 <span>→</span></a></div>
-</header>
 
-<main class="detail">
 
-  <a class="detail__back reveal" href="../index.html#work">← 返回精选项目</a>
 
-  <p class="detail__tag reveal">独立开发 · 挂机修仙 · 竖屏手游</p>
-  <h1 class="detail__title reveal">摆阵修仙</h1>
-  <p class="detail__line reveal">玩家不操心打怪，操心的是「这几格先塞谁」。</p>
 
-  <div class="bz-play reveal">
-    <a class="btn btn--light" href="../baizhen/" target="_blank" rel="noopener">在线试玩《摆阵修仙》 →</a>
-    <small>手机竖屏或电脑浏览器 · 点击开始后播放音乐</small>
-  </div>
-
-  <div class="detail__section reveal">
-    <h5>九格阵盘，怎么放下三件法宝？</h5>
-    <p>开局先试试这套摆法。把回旋玉环放在左上角，占掉 2×2 的四格。右边竖着放酒葫芦，底下横着放寒星法杖，最后还剩一格。按下「开战」，三件法宝就会一起迎敌。</p>
-    <p>我让<b>背包直接充当阵盘</b>。玩家摆一次就完成了配装。位置决定剩下的空间能塞进什么，法宝自身的射程决定何时出手。十波之内，每守住一波，下一轮就多两格可用。</p>
-    <div class="bz-pair"><figure class="shot"><a href="../assets/baizhen/setup.png" target="_blank" rel="noopener"><img src="../assets/baizhen/setup.png" width="390" height="844" loading="lazy" alt="开局 · 三件法宝正好占八格"></a><figcaption>开局 · 三件法宝正好占八格</figcaption></figure><figure class="shot"><a href="../assets/baizhen/fight.png" target="_blank" rel="noopener"><img src="../assets/baizhen/fight.png" width="390" height="844" loading="lazy" alt="百骸岭 · 第十波迎战首领"></a><figcaption>百骸岭 · 第十波迎战首领</figcaption></figure></div>
-  </div>
-
-  <div class="detail__section reveal">
-    <h5>留两件，还是合成一件？</h5>
-    <p>两只一阶玉环各占四格。把它们拖到一起，二阶玉环保留原来的占地，腾出四格，还能打出一阶约 2.1 倍的单发伤害。玩家可以趁机补一件远程法宝，也可以把位置留给下一波。</p>
-    <p>每次刷新都要花灵魂，同一波里越换越贵。突破时可以从三个选项里挑一个。局内的取舍会随手里的法宝一起变。</p>
-    <div class="bz-pair"><figure class="shot"><a href="../assets/baizhen/merge.png" target="_blank" rel="noopener"><img src="../assets/baizhen/merge.png" width="390" height="844" loading="lazy" alt="波间布阵 · 左下角放下第二只玉环"></a><figcaption>波间布阵 · 左下角放下第二只玉环</figcaption></figure><figure class="shot"><a href="../assets/baizhen/trait.png" target="_blank" rel="noopener"><img src="../assets/baizhen/trait.png" width="390" height="844" loading="lazy" alt="突破 · 三选一决定本局强化方向"></a><figcaption>突破 · 三选一决定本局强化方向</figcaption></figure></div>
-  </div>
-
-  <div class="detail__section reveal">
-    <h5>十三件法宝，五阶形态</h5>
-    <p>流岚扇让敌人减速，破邪杵能穿透一列目标，净世莲会对附近敌人造成溅射。点开法宝卡片，可以逐阶比较外观、伤害、攻速和射程。战斗中，飞行轨迹和命中特效也帮助玩家辨认是哪件法宝在出手。</p>
-    <div class="bz-pair"><figure class="shot"><a href="../assets/baizhen/book.png" target="_blank" rel="noopener"><img src="../assets/baizhen/book.png" width="390" height="844" loading="lazy" alt="法宝收藏 · 查看已有法宝和抽取目标"></a><figcaption>法宝收藏 · 查看已有法宝和抽取目标</figcaption></figure><figure class="shot"><a href="../assets/baizhen/fan.png" target="_blank" rel="noopener"><img src="../assets/baizhen/fan.png" width="390" height="844" loading="lazy" alt="流岚扇 · 五阶形态预览"></a><figcaption>流岚扇 · 五阶形态预览</figcaption></figure></div>
-  </div>
-
-  <div class="detail__section reveal">
-    <h5>实测中发现的问题</h5>
-    <ul>
-      <li><b>连续命中把整队震出了画面</b>。每次新震动都从上次中断的位置起算，首领战里偏差越积越大。现在角色站位固定，特效层从原点起振。在百骸岭第十波连续触发 1040 次震动后，掌门、两名弟子和阵台的坐标偏移均为零。</li>
-      <li><b>结算面板固定高度</b>：最早是「先定面板高、再算内容偏移」，结果奖励少的那局，面板下半截空出 356 像素，占整屏 46%。改成内容驱动——每段自己声明高度，累加出总高，不够最小高度时把差额均摊进段间距。</li>
-      <li><b>敌人序列帧差 1 像素就抖</b>：四帧画布尺寸不统一，怪跑起来像在呼吸，忽大忽小。最后定死入库铁律：统一画布、逐帧按内容高精确归一、顶距固定、水平居中。判据取资源的 trim 高，抠图只允许四边泛洪。</li>
-      <li><b>射程外计时器</b>：怪走出射程后如果计时器继续归零，重新进射程的瞬间会连发暴射。现在把计时夹在下限上，出圈就停成「待机」，回来也不会透支。</li>
-      <li><b>新手指引永远不弹</b>：加载函数写了，但全仓没有一处调用它。零报错、零日志，气泡就是不出来。这种错最阴，只能靠「跑一遍全新存档」才发现。</li>
-    </ul>
-  </div>
-
-  <div class="detail__section reveal">
-    <h5>守住十波之后</h5>
-    <p>回到历练页，领取首通宝箱。用法宝令抽取新法宝，用碎片强化法宝，用问道帖招募弟子。弟子页可以预先指定两名出战人选，下一次进关时生效。</p>
-    <div class="bz-pair"><figure class="shot"><a href="../assets/baizhen/win.png" target="_blank" rel="noopener"><img src="../assets/baizhen/win.png" width="390" height="844" loading="lazy" alt="通关结算 · 查看首通奖励"></a><figcaption>通关结算 · 查看首通奖励</figcaption></figure><figure class="shot"><a href="../assets/baizhen/hall.png" target="_blank" rel="noopener"><img src="../assets/baizhen/hall.png" width="390" height="844" loading="lazy" alt="历练 · 选择下一次挑战"></a><figcaption>历练 · 选择下一次挑战</figcaption></figure></div>
-  </div>
-
-  <div class="detail__actions reveal">
-    <a class="btn btn--light" href="../baizhen/" target="_blank" rel="noopener">开始试玩 →</a>
-    <a class="btn btn--ghost" href="../index.html#work">回作品列表</a>
-  </div>
-
-  <div class="detail__next reveal">
-    <a href="jobhunt.html">
+<div class="detail__section">
+<h2>九格阵盘，怎么放下三件法宝？</h2>
+<p>开局先试试这套摆法。把回旋玉环放在左上角，占掉 2×2 的四格。右边竖着放酒葫芦，底下横着放寒星法杖，最后还剩一格。按下「开战」，三件法宝就会一起迎敌。</p>
+<p>我让<b>背包直接充当阵盘</b>。玩家摆一次就完成了配装。位置决定剩下的空间能塞进什么，法宝自身的射程决定何时出手。十波之内，每守住一波，下一轮就多两格可用。</p>
+<div class="bz-pair"><figure class="shot"><a href="../assets/baizhen/setup.png" rel="noopener" target="_blank"><img alt="开局 · 三件法宝正好占八格" height="844" loading="lazy" src="../assets/baizhen/setup.png" width="390"/></a><figcaption>开局 · 三件法宝正好占八格</figcaption></figure><figure class="shot"><a href="../assets/baizhen/fight.png" rel="noopener" target="_blank"><img alt="百骸岭 · 第十波迎战首领" height="844" loading="lazy" src="../assets/baizhen/fight.png" width="390"/></a><figcaption>百骸岭 · 第十波迎战首领</figcaption></figure></div>
+</div>
+<div class="detail__section">
+<h2>留两件，还是合成一件？</h2>
+<p>两只一阶玉环各占四格。把它们拖到一起，二阶玉环保留原来的占地，腾出四格，还能打出一阶约 2.1 倍的单发伤害。玩家可以趁机补一件远程法宝，也可以把位置留给下一波。</p>
+<p>每次刷新都要花灵魂，同一波里越换越贵。突破时可以从三个选项里挑一个。局内的取舍会随手里的法宝一起变。</p>
+<div class="bz-pair"><figure class="shot"><a href="../assets/baizhen/merge.png" rel="noopener" target="_blank"><img alt="波间布阵 · 左下角放下第二只玉环" height="844" loading="lazy" src="../assets/baizhen/merge.png" width="390"/></a><figcaption>波间布阵 · 左下角放下第二只玉环</figcaption></figure><figure class="shot"><a href="../assets/baizhen/trait.png" rel="noopener" target="_blank"><img alt="突破 · 三选一决定本局强化方向" height="844" loading="lazy" src="../assets/baizhen/trait.png" width="390"/></a><figcaption>突破 · 三选一决定本局强化方向</figcaption></figure></div>
+</div>
+<div class="detail__section">
+<h2>十三件法宝，五阶形态</h2>
+<p>流岚扇让敌人减速，破邪杵能穿透一列目标，净世莲会对附近敌人造成溅射。点开法宝卡片，可以逐阶比较外观、伤害、攻速和射程。战斗中，飞行轨迹和命中特效也帮助玩家辨认是哪件法宝在出手。</p>
+<div class="bz-pair"><figure class="shot"><a href="../assets/baizhen/book.png" rel="noopener" target="_blank"><img alt="法宝收藏 · 查看已有法宝和抽取目标" height="844" loading="lazy" src="../assets/baizhen/book.png" width="390"/></a><figcaption>法宝收藏 · 查看已有法宝和抽取目标</figcaption></figure><figure class="shot"><a href="../assets/baizhen/fan.png" rel="noopener" target="_blank"><img alt="流岚扇 · 五阶形态预览" height="844" loading="lazy" src="../assets/baizhen/fan.png" width="390"/></a><figcaption>流岚扇 · 五阶形态预览</figcaption></figure></div>
+</div>
+<div class="detail__section">
+<h2>实测中发现的问题</h2>
+<ul>
+<li><b>连续命中把整队震出了画面</b>。每次新震动都从上次中断的位置起算，首领战里偏差越积越大。现在角色站位固定，特效层从原点起振。在百骸岭第十波连续触发 1040 次震动后，掌门、两名弟子和阵台的坐标偏移均为零。</li>
+<li><b>结算面板固定高度</b>：最早是「先定面板高、再算内容偏移」，结果奖励少的那局，面板下半截空出 356 像素，占整屏 46%。改成内容驱动——每段自己声明高度，累加出总高，不够最小高度时把差额均摊进段间距。</li>
+<li><b>敌人序列帧差 1 像素就抖</b>：四帧画布尺寸不统一，怪跑起来像在呼吸，忽大忽小。最后定死入库铁律：统一画布、逐帧按内容高精确归一、顶距固定、水平居中。判据取资源的 trim 高，抠图只允许四边泛洪。</li>
+<li><b>射程外计时器</b>：怪走出射程后如果计时器继续归零，重新进射程的瞬间会连发暴射。现在把计时夹在下限上，出圈就停成「待机」，回来也不会透支。</li>
+<li><b>新手指引永远不弹</b>：加载函数写了，但全仓没有一处调用它。零报错、零日志，气泡就是不出来。这种错最阴，只能靠「跑一遍全新存档」才发现。</li>
+</ul>
+</div>
+<div class="detail__section">
+<h2>守住十波之后</h2>
+<p>回到历练页，领取首通宝箱。用法宝令抽取新法宝，用碎片强化法宝，用问道帖招募弟子。弟子页可以预先指定两名出战人选，下一次进关时生效。</p>
+<div class="bz-pair"><figure class="shot"><a href="../assets/baizhen/win.png" rel="noopener" target="_blank"><img alt="通关结算 · 查看首通奖励" height="844" loading="lazy" src="../assets/baizhen/win.png" width="390"/></a><figcaption>通关结算 · 查看首通奖励</figcaption></figure><figure class="shot"><a href="../assets/baizhen/hall.png" rel="noopener" target="_blank"><img alt="历练 · 选择下一次挑战" height="844" loading="lazy" src="../assets/baizhen/hall.png" width="390"/></a><figcaption>历练 · 选择下一次挑战</figcaption></figure></div>
+</div>
+<div class="detail__actions">
+<a class="btn btn--light" href="../baizhen/" rel="noopener" target="_blank">开始试玩 →</a>
+<a class="btn btn--ghost" href="../index.html#work">回作品列表</a>
+</div>
+<div class="detail__next">
+<a href="jobhunt.html">
       下一个项目
       <b>应届生求职模拟器 →</b>
-    </a>
-  </div>
-
-</main>
-
-<script src="../js/main.js"></script>
-<script src="../js/particles-detail.js"></script>
-</body>
-</html>
+</a>
+</div>
+</article></main><footer class="end"><div class="wrap">
+ <div class="colophon"><span>© 2026 曾一凡</span><a href="../index.html#work">作品</a><a href="../index.html#about">关于我</a><a href="mailto:1575362957@qq.com">1575362957@qq.com</a><a href="#top">回到顶部 ↑</a></div>
+ <p>项目拆解仅作个人学习与研究，相关游戏内容版权归原厂所有。</p>
+</div></footer>
+</body></html>
